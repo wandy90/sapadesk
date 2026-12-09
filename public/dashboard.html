@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SapaDesk — Call Dashboard</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f4f6fb; color: #16213a; }
+  header { background: #0f2a5c; color: #fff; padding: 20px 24px; }
+  header h1 { margin: 0 0 4px; font-size: 22px; }
+  header p { margin: 0; opacity: .85; font-size: 14px; }
+  header a { color: #9fc1ff; }
+  main { max-width: 960px; margin: 0 auto; padding: 20px 16px 48px; }
+  .toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+  button { background: #2563eb; color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 14px; }
+  button:hover { background: #1d4ed8; }
+  .muted { color: #5b6b8c; font-size: 13px; }
+  .card { background: #fff; border: 1px solid #dde4f2; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(15,42,92,.05); }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+  .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #e8eefc; color: #27407c; }
+  .badge.booking { background: #dcf5e3; color: #14532d; }
+  .badge.cancelled { background: #fde8e8; color: #7f1d1d; }
+  .badge.handoff { background: #fff3d6; color: #713f12; }
+  .badge.message { background: #efe6fd; color: #4c1d95; }
+  .summary { font-size: 14px; line-height: 1.5; }
+  .detail { font-size: 14px; background: #f7f9ff; border: 1px solid #e3eafb; border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
+  details { margin-top: 10px; }
+  summary.toggle { cursor: pointer; font-size: 13px; color: #2563eb; }
+  .transcript { font-size: 13px; line-height: 1.55; white-space: pre-wrap; background: #fbfcfe; border: 1px solid #e8edf7; border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
+  .transcript .caller { color: #7c2d12; }
+  .empty { text-align: center; padding: 40px 0; color: #5b6b8c; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📞 SapaDesk — Call Dashboard</h1>
+  <p>AI front-desk call summaries &amp; bookings · <a href="/chat">Open the text-chat tester →</a></p>
+</header>
+<main>
+  <div class="toolbar">
+    <button id="refresh">↻ Refresh</button>
+    <span class="muted" id="status">Loading…</span>
+  </div>
+  <div id="list"></div>
+</main>
+<script>
+  const listEl = document.getElementById('list');
+  const statusEl = document.getElementById('status');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  function fmtWhen(iso) {
+    try { return new Date(iso).toLocaleString(); } catch { return iso; }
+  }
+
+  function render(calls) {
+    if (!calls.length) {
+      listEl.innerHTML = '<div class="empty">No calls stored yet.<br/>Make a test call, or try the <a href="/chat">text-chat tester</a> and end the session.</div>';
+      return;
+    }
+    listEl.innerHTML = calls.map((c) => {
+      const badges = [
+        `<span class="badge">${esc(c.channel === 'voice' ? '📞 voice' : '💬 chat')}</span>`,
+        `<span class="badge">${esc((c.language || 'en').toUpperCase())}</span>`,
+        `<span class="badge">${esc(c.mode || '')}</span>`,
+        c.booking ? `<span class="badge ${c.booking.status === 'cancelled' ? 'cancelled' : 'booking'}">🗓 booking ${esc(c.booking.status)}</span>` : '',
+        c.message ? '<span class="badge message">✉ message left</span>' : '',
+        c.handoffRequested ? '<span class="badge handoff">🙋 human handoff</span>' : '',
+      ].join('');
+      const bookingDetail = c.booking ? `
+        <div class="detail"><strong>Booking:</strong> ${esc(c.booking.serviceName)} for <strong>${esc(c.booking.name)}</strong>
+        — ${esc(c.booking.dayLabel)}, ${esc(c.booking.timeLabel)} (${esc(c.booking.status)})</div>` : '';
+      const messageDetail = c.message ? `
+        <div class="detail"><strong>Message from ${esc(c.message.fromName)}:</strong> “${esc(c.message.text)}”</div>` : '';
+      const transcript = (c.transcript || []).map((t) =>
+        `<div class="${t.speaker === 'caller' ? 'caller' : ''}"><strong>${t.speaker === 'caller' ? 'Caller' : 'Agent'}:</strong> ${esc(t.text)}</div>`
+      ).join('');
+      return `
+      <article class="card">
+        <h3>${esc(fmtWhen(c.startedAt))} <span class="muted">· ${esc(c.durationSec || 0)}s${c.from ? ' · from ' + esc(c.from) : ''}</span></h3>
+        <div class="badges">${badges}</div>
+        <p class="summary">${esc(c.summary || '')}</p>
+        ${bookingDetail}
+        ${messageDetail}
+        <details><summary class="toggle">Transcript</summary><div class="transcript">${transcript || '<em>No transcript</em>'}</div></details>
+      </article>`;
+    }).join('');
+  }
+
+  async function load() {
+    statusEl.textContent = 'Loading…';
+    try {
+      const res = await fetch('/api/calls');
+      const data = await res.json();
+      render(data.calls || []);
+      statusEl.textContent = `${(data.calls || []).length} stored session(s) · updated ${new Date().toLocaleTimeString()}`;
+    } catch (err) {
+      statusEl.textContent = 'Failed to load: ' + err.message;
+    }
+  }
+
+  document.getElementById('refresh').addEventListener('click', load);
+  load();
+  setInterval(load, 15000);
+</script>
+</body>
+</html>

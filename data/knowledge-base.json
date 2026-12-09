@@ -1,0 +1,414 @@
+{
+  "clinic": {
+    "address": "Jl. Kemang Raya No. 88, Kemang, South Jakarta 12730",
+    "hours": {
+      "saturday": {
+        "close": "17:00",
+        "days": "Saturday",
+        "open": "09:00"
+      },
+      "sunday": {
+        "close": null,
+        "days": "Sunday",
+        "note": "Closed on Sundays and public holidays.",
+        "open": null
+      },
+      "weekday": {
+        "close": "20:00",
+        "days": "Monday to Friday",
+        "open": "09:00"
+      }
+    },
+    "hoursTextEn": "We are open Monday to Friday from 9 AM to 8 PM, and Saturday from 9 AM to 5 PM. We are closed on Sundays and public holidays.",
+    "hoursTextId": "Kami buka Senin sampai Jumat jam 9 pagi sampai 8 malam, dan Sabtu jam 9 pagi sampai 5 sore. Hari Minggu dan hari libur nasional kami tutup.",
+    "landmark": "Across from Kemang Village, next to the blue pharmacy",
+    "name": "{{clinicName}}",
+    "parking": "Free parking is available in the basement, and there is a valet on weekends.",
+    "phoneDisplay": "the number you just called",
+    "tagline": "Family dental care in South Jakarta",
+    "landmarkId": "Di seberang Kemang Village, di samping apotek biru"
+  },
+  "faqs": [
+    {
+      "answerEn": "{{hoursTextEn}}",
+      "answerId": "{{hoursTextId}}",
+      "id": "hours",
+      "keywordsEn": [
+        "hour",
+        "open",
+        "close",
+        "when are you",
+        "what time"
+      ],
+      "keywordsId": [
+        "jam buka",
+        "buka jam",
+        "jam berapa",
+        "tutup jam",
+        "jam operasional",
+        "buka tidak",
+        "buka nggak"
+      ]
+    },
+    {
+      "answerEn": "We are at {{address}}. That is {{landmarkLower}}.",
+      "answerId": "Alamat kami di {{address}}, {{landmarkIdLower}}.",
+      "id": "location",
+      "keywordsEn": [
+        "where are you",
+        "location",
+        "address",
+        "directions",
+        "how do i get",
+        "where is the clinic"
+      ],
+      "keywordsId": [
+        "di mana",
+        "dimana",
+        "alamat",
+        "lokasi",
+        "arah ke",
+        "jalan apa"
+      ]
+    },
+    {
+      "answerEn": "{{parkingEn}}",
+      "answerId": "Parkir gratis tersedia di basement, dan ada valet di akhir pekan.",
+      "id": "parking",
+      "keywordsEn": [
+        "parking",
+        "park my car",
+        "car park"
+      ],
+      "keywordsId": [
+        "parkir",
+        "parkir mobil",
+        "tempat parkir"
+      ]
+    },
+    {
+      "answerEn": "We work with most major private insurance providers and can prepare the documents you need for reimbursement. We do not bill BPJS directly at this clinic, but many patients claim our receipts back through their insurer.",
+      "answerId": "Kami bekerja sama dengan sebagian besar asuransi swasta besar dan bisa menyiapkan dokumen untuk reimbursement. Kami belum bisa klaim BPJS langsung di klinik ini, tapi banyak pasien yang mengajukan kuitansi kami ke asuransinya.",
+      "id": "insurance",
+      "keywordsEn": [
+        "insurance",
+        "bpjs",
+        "claim",
+        "cover"
+      ],
+      "keywordsId": [
+        "asuransi",
+        "bpjs",
+        "klaim",
+        "ditanggung"
+      ]
+    },
+    {
+      "answerEn": "We accept cash, debit and credit cards, QRIS, and bank transfer. Installment plans are available for treatments above 2 million rupiah.",
+      "answerId": "Kami menerima tunai, kartu debit dan kredit, QRIS, dan transfer bank. Cicilan tersedia untuk perawatan di atas 2 juta rupiah.",
+      "id": "payment",
+      "keywordsEn": [
+        "payment",
+        "pay",
+        "credit card",
+        "debit",
+        "qris",
+        "cash",
+        "installment",
+        "cicilan"
+      ],
+      "keywordsId": [
+        "bayar",
+        "pembayaran",
+        "kartu kredit",
+        "debit",
+        "qris",
+        "tunai",
+        "cicilan",
+        "nyicil"
+      ]
+    },
+    {
+      "answerEn": "For a first visit, just bring your ID card and your insurance card if you have one. Please arrive about 10 minutes early so we can set up your record.",
+      "answerId": "Untuk kunjungan pertama, cukup bawa KTP dan kartu asuransi kalau ada. Mohon datang sekitar 10 menit lebih awal supaya kami bisa menyiapkan data Anda.",
+      "id": "firstvisit",
+      "keywordsEn": [
+        "first visit",
+        "first time",
+        "new patient",
+        "what should i bring",
+        "bring"
+      ],
+      "keywordsId": [
+        "pertama kali",
+        "pasien baru",
+        "baru pertama",
+        "bawa apa",
+        "yang dibawa"
+      ]
+    },
+    {
+      "answerEn": "I am sorry you are dealing with that. For dental emergencies during opening hours, please come straight in and we will prioritise you. If it is severe bleeding or swelling that affects breathing, please go to the nearest hospital emergency room first. Would you like me to book you the earliest slot we have?",
+      "answerId": "Turut prihatin mendengarnya. Untuk keadaan darurat gigi di jam buka, silakan langsung datang dan kami prioritaskan. Kalau pendarahan hebat atau bengkak sampai mengganggu napas, mohon ke IGD rumah sakit terdekat dulu ya. Mau saya carikan jadwal paling awal?",
+      "id": "emergency",
+      "keywordsEn": [
+        "emergency",
+        "urgent",
+        "broken tooth",
+        "knocked out",
+        "bleeding",
+        "swollen",
+        "severe pain"
+      ],
+      "keywordsId": [
+        "darurat",
+        "gawat",
+        "gigi patah",
+        "berdarah",
+        "bengkak",
+        "sakit sekali",
+        "sakit banget"
+      ]
+    },
+    {
+      "answerEn": "Our team has four dentists, including an orthodontist for braces and a pediatric dentist for children. When you book, we will match you with the right doctor for your treatment.",
+      "answerId": "Tim kami ada empat dokter gigi, termasuk ortodontis untuk behel dan dokter gigi anak. Saat Anda booking, kami akan cocokkan dengan dokter yang tepat untuk perawatan Anda.",
+      "id": "doctors",
+      "keywordsEn": [
+        "doctor",
+        "dentist",
+        "who is",
+        "drg",
+        "specialist"
+      ],
+      "keywordsId": [
+        "dokter",
+        "dokternya siapa",
+        "dokter gigi siapa",
+        "spesialis"
+      ]
+    },
+    {
+      "answerEn": "We offer checkups, cleaning and scaling, fillings, teeth whitening, braces, root canal treatment, kids dentistry, and extractions. Which one are you interested in?",
+      "answerId": "Layanan kami meliputi pemeriksaan, pembersihan karang gigi, tambal gigi, pemutihan gigi, behel, perawatan saluran akar, dokter gigi anak, dan cabut gigi. Anda tertarik yang mana?",
+      "id": "services_overview",
+      "keywordsEn": [
+        "what services",
+        "services do you",
+        "what do you offer",
+        "treatments do you",
+        "what can you do"
+      ],
+      "keywordsId": [
+        "layanan apa",
+        "ada layanan",
+        "bisa apa saja",
+        "perawatan apa",
+        "layanannya"
+      ]
+    },
+    {
+      "answerEn": "Of course. A checkup is 150 thousand rupiah, cleaning and scaling is 350 thousand, fillings start from 400 thousand, and whitening is 1.5 million. Tell me a treatment name and I will give you the exact price.",
+      "answerId": "Boleh. Pemeriksaan 150 ribu rupiah, pembersihan karang gigi 350 ribu, tambal gigi mulai 400 ribu, dan pemutihan gigi 1,5 juta. Sebutkan nama perawatannya, nanti saya beri harga pastinya.",
+      "id": "price_overview",
+      "keywordsEn": [
+        "price list",
+        "how much",
+        "prices",
+        "cost",
+        "fee",
+        "charge",
+        "expensive"
+      ],
+      "keywordsId": [
+        "harga",
+        "berapa",
+        "biaya",
+        "tarif",
+        "mahal"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "durationMin": 30,
+      "id": "checkup",
+      "keywordsEn": [
+        "checkup",
+        "check up",
+        "check-up",
+        "consultation",
+        "consult",
+        "examination",
+        "examine",
+        "check my teeth"
+      ],
+      "keywordsId": [
+        "periksa",
+        "pemeriksaan",
+        "konsultasi",
+        "cek gigi",
+        "periksa gigi"
+      ],
+      "nameEn": "Checkup and consultation",
+      "nameId": "Pemeriksaan dan konsultasi",
+      "priceIdr": 150000,
+      "priceTextEn": "150 thousand rupiah",
+      "priceTextId": "150 ribu rupiah"
+    },
+    {
+      "durationMin": 45,
+      "id": "cleaning",
+      "keywordsEn": [
+        "cleaning",
+        "clean",
+        "scaling",
+        "scale",
+        "polish",
+        "tartar"
+      ],
+      "keywordsId": [
+        "scaling",
+        "karang gigi",
+        "bersihkan",
+        "pembersihan",
+        "cleaning"
+      ],
+      "nameEn": "Cleaning and scaling",
+      "nameId": "Pembersihan karang gigi (scaling)",
+      "priceIdr": 350000,
+      "priceTextEn": "350 thousand rupiah",
+      "priceTextId": "350 ribu rupiah"
+    },
+    {
+      "durationMin": 45,
+      "id": "filling",
+      "keywordsEn": [
+        "filling",
+        "fill",
+        "cavity",
+        "hole in my tooth"
+      ],
+      "keywordsId": [
+        "tambal",
+        "tambal gigi",
+        "gigi berlubang",
+        "berlubang"
+      ],
+      "nameEn": "Tooth filling",
+      "nameId": "Tambal gigi",
+      "priceIdr": 400000,
+      "priceTextEn": "starting from 400 thousand rupiah, depending on the size of the cavity",
+      "priceTextId": "mulai dari 400 ribu rupiah, tergantung besar lubangnya"
+    },
+    {
+      "durationMin": 60,
+      "id": "whitening",
+      "keywordsEn": [
+        "whitening",
+        "whiten",
+        "bleaching",
+        "white teeth",
+        "brighter"
+      ],
+      "keywordsId": [
+        "whitening",
+        "bleaching",
+        "putih",
+        "memutihkan",
+        "pemutihan"
+      ],
+      "nameEn": "Teeth whitening",
+      "nameId": "Pemutihan gigi (bleaching)",
+      "priceIdr": 1500000,
+      "priceTextEn": "1.5 million rupiah",
+      "priceTextId": "1,5 juta rupiah"
+    },
+    {
+      "durationMin": 30,
+      "id": "braces",
+      "keywordsEn": [
+        "braces",
+        "orthodontic",
+        "ortho",
+        "straighten"
+      ],
+      "keywordsId": [
+        "behel",
+        "kawat gigi",
+        "ortodonti",
+        "merapikan gigi"
+      ],
+      "nameEn": "Braces consultation",
+      "nameId": "Konsultasi behel / kawat gigi",
+      "priceIdr": 250000,
+      "priceTextEn": "250 thousand rupiah for the consultation; treatment plans are quoted after the assessment",
+      "priceTextId": "250 ribu rupiah untuk konsultasi; rencana perawatan dihitung setelah pemeriksaan"
+    },
+    {
+      "durationMin": 60,
+      "id": "rootcanal",
+      "keywordsEn": [
+        "root canal",
+        "nerve treatment",
+        "toothache",
+        "severe pain"
+      ],
+      "keywordsId": [
+        "saluran akar",
+        "perawatan akar",
+        "sakit gigi parah"
+      ],
+      "nameEn": "Root canal treatment",
+      "nameId": "Perawatan saluran akar",
+      "priceIdr": 1200000,
+      "priceTextEn": "starting from 1.2 million rupiah per tooth",
+      "priceTextId": "mulai dari 1,2 juta rupiah per gigi"
+    },
+    {
+      "durationMin": 30,
+      "id": "kids",
+      "keywordsEn": [
+        "kids",
+        "kid",
+        "child",
+        "children",
+        "my son",
+        "my daughter",
+        "pediatric"
+      ],
+      "keywordsId": [
+        "anak",
+        "gigi anak",
+        "dokter anak",
+        "anak saya"
+      ],
+      "nameEn": "Kids dentistry",
+      "nameId": "Dokter gigi anak",
+      "priceIdr": 200000,
+      "priceTextEn": "200 thousand rupiah",
+      "priceTextId": "200 ribu rupiah"
+    },
+    {
+      "durationMin": 45,
+      "id": "extraction",
+      "keywordsEn": [
+        "extraction",
+        "extract",
+        "pull my tooth",
+        "remove a tooth",
+        "wisdom tooth"
+      ],
+      "keywordsId": [
+        "cabut",
+        "cabut gigi",
+        "gigi bungsu"
+      ],
+      "nameEn": "Tooth extraction",
+      "nameId": "Cabut gigi",
+      "priceIdr": 500000,
+      "priceTextEn": "starting from 500 thousand rupiah",
+      "priceTextId": "mulai dari 500 ribu rupiah"
+    }
+  ]
+}
